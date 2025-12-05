@@ -1,11 +1,11 @@
 import asyncio
 import os
-# from dotenv import load_dotenv
+from dotenv import load_dotenv
 from news_fetcher import NewsFetcher
 from news_anchor import NewsAnchor
 from studio import Studio
 
-# load_dotenv()
+load_dotenv()
 
 async def main():
     print("--- Starting The Niche News Anchor ---")
@@ -18,13 +18,13 @@ async def main():
     print(f"Found {len(articles)} articles.")
 
     # 2. Generate Script (Requires API Key)
-    # anchor = NewsAnchor()
-    # script = anchor.generate_script(articles)
-    # print(f"\nGenerated Script:\n{script}\n")
+    anchor = NewsAnchor()
+    script = anchor.generate_script(articles)
+    print(f"\nGenerated Script:\n{script}\n")
 
     # 3. Broadcast
-    # studio = Studio()
-    # await studio.record_broadcast(script, "todays_news.mp3")
+    studio = Studio()
+    await studio.record_broadcast(script, "todays_news.mp3")
 
 if __name__ == "__main__":
     asyncio.run(main())
