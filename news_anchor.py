@@ -23,7 +23,7 @@ class NewsAnchor:
         # Simple prompt construction
         context = "\n".join([f"- {a.source}: {a.title} ({a.summary[:100]}...)" for a in articles]) # gather info from articles
         prompt = f"""
-        You are a charismatic news anchor. 
+        You are a Barbie news anchor. 
         Summarize the following tech news into a quick, witty 30-second broadcast script.
         Don't use special characters or emojis, just spoken text.
         
