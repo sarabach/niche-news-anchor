@@ -1,6 +1,12 @@
 import feedparser
 from dataclasses import dataclass
-from typing import List, Optional
+import os
+import certifi
+
+# Fix for Mac SSL issues
+# My Python version doesn't trust diferent sites 
+os.environ['SSL_CERT_FILE'] = certifi.where()
+from typing import List
 
 @dataclass
 class Article:
@@ -27,6 +33,7 @@ class NewsFetcher:
         for url in self.rss_urls:
             try:
                 print(f"Fetching from {url}...")
+                # feedparser- downloads raw XML data, normalizes the format, returns nice clean python dictionary (feed) 
                 feed = feedparser.parse(url)
                 
                 # Extract source title (e.g., "TechCrunch")
